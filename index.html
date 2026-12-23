@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Ruijie Xu, Huiwen Luo, Zhanghan Xu, HANG ZHANG, Xinnan Zhu, Yuzhou Ji, TianFang Sun, Daoguo Dong, Xin Tan">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="TACER: interactive 3D tabletop scenes from images or text. Scene visualizations, robot manipulation videos, and reported paper results.">
+  <meta name="theme-color" content="#fafaf7">
+  <title>TACER: Verified 3D Tabletop Scene Generation for Simulation and Interaction</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="preprint.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#film">Skip to the demo</a>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="TACER home">TACER<span aria-hidden="true">.</span></a>
+    <nav aria-label="Page navigation"><a href="#scenes">Scenes</a><a href="#method">Method</a><a href="#interaction">Interaction</a><a href="#real-robot">Real robot</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a></nav>
+    <a class="review-label" href="TACER.pdf">Paper (PDF)</a>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span class="small-dot" aria-hidden="true"></span>Research preprint</p>
+      <h1 id="title">TACER: Verified 3D Tabletop Scene Generation for Simulation and Interaction</h1>
+      <p class="authors"><span>Ruijie Xu<sup>1</sup></span>, <span>Huiwen Luo<sup>3</sup></span>, <span>Zhanghan Xu<sup>2</sup></span>, <span>HANG ZHANG<sup>1</sup></span>, <span>Xinnan Zhu<sup>1</sup></span>, <span>Yuzhou Ji<sup>2</sup></span>, <span>TianFang Sun<sup>3</sup></span>, <span>Daoguo Dong<sup>4</sup></span>, <span>Xin Tan<sup>1</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> East China Normal University</span> · <span><sup>2</sup> Shanghai Jiao Tong University</span> · <span><sup>3</sup> Shanghai Artificial Intelligence Laboratory</span> · <span><sup>4</sup> Fudan University</span></p>
+      <div class="intro-links"><a class="button solid" href="TACER.pdf" download>Download PDF <span aria-hidden="true">↓</span></a><a class="text-link" href="#scenes">Explore scenes</a><a class="text-link" href="#real-robot">Real robot videos</a></div>
+    </section>
+
+    <section id="film" class="film-section" aria-label="TACER overview film">
+      <div class="film-shell" id="film-media"><img src="assets/demo-poster.webp" width="1920" height="1080" alt="Four generated tabletop scenes: kitchen, dining table, laboratory, and workbench." fetchpriority="high"></div>
+      <div class="film-caption"><p><strong>TACER</strong><span>From scene construction to interaction · <a href="#interaction">Full robot examples below</a></span></p><span id="film-duration">Selected scene overview</span></div>
+    </section>
+
+    <section class="method-strip" aria-label="Method overview">
+      <article><span class="step-number">01</span><div><h2>Compose</h2><p>Images or text become structured assets and scene programs.</p></div></article>
+      <article><span class="step-number">02</span><div><h2>Verify &amp; refine</h2><p>Checks guide local repairs to geometry, support, and articulation.</p></div></article>
+      <article><span class="step-number">03</span><div><h2>Interact</h2><p>Export scenes for simulation and robot task execution.</p></div></article>
+    </section>
+
+    <section id="method" class="section" aria-labelledby="method-title">
+      <div class="section-heading"><div><p class="eyebrow">Method</p><h2 id="method-title">Build. Check. Refine.</h2></div><p>From an input specification to a structured,<br> verified tabletop scene.</p></div>
+      <figure class="paper-figure"><a class="paper-figure-link" href="assets/paper/method-pipeline.webp" data-title="The TACER pipeline" aria-label="Enlarge The TACER pipeline"><img src="assets/paper/method-pipeline.webp" width="3200" height="1444" loading="lazy" alt="The four-stage pipeline builds hierarchical asset and scene programs, verifies the resulting scene, and guides local repairs before export."><span class="figure-expand">View figure <span aria-hidden="true">↗</span></span></a><figcaption><strong>The TACER pipeline</strong><span>The four-stage pipeline builds hierarchical asset and scene programs, verifies the resulting scene, and guides local repairs before export.</span></figcaption></figure>
+    </section>
+
+    <section id="scenes" class="section" aria-labelledby="scenes-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / Scene collection</p><h2 id="scenes-title">A small world on every table.</h2></div><p>Choose a scene. Look around.<br> Rotate and zoom into the arrangement.</p></div>
+      <div class="scene-grid">
+        <article class="scene-card" id="scene-kitchen">
+          <a class="scene-media scene-browse" data-scene="kitchen" href="assets/scenes/kitchen-detail.webp" aria-label="Inspect kitchen counter scene"><img src="assets/scenes/kitchen.webp" width="960" height="600" loading="lazy" alt="Generated kitchen counter scene."><span class="inspect-label">Explore in 3D <span aria-hidden="true">↗</span></span></a>
+          <div class="scene-caption"><h3>Kitchen counter</h3><span>Appliances & tableware</span></div>
+        </article>
+        <article class="scene-card" id="scene-dining">
+          <a class="scene-media scene-browse" data-scene="dining" href="assets/scenes/dining-detail.webp" aria-label="Inspect dining table scene"><img src="assets/scenes/dining.webp" width="960" height="600" loading="lazy" alt="Generated dining table scene."><span class="inspect-label">Explore in 3D <span aria-hidden="true">↗</span></span></a>
+          <div class="scene-caption"><h3>Dining table</h3><span>Dining & serving</span></div>
+        </article>
+        <article class="scene-card" id="scene-bathroom">
+          <a class="scene-media scene-browse" data-scene="bathroom" href="assets/scenes/bathroom-detail.webp" aria-label="Inspect bathroom vanity scene"><img src="assets/scenes/bathroom.webp" width="960" height="600" loading="lazy" alt="Generated bathroom vanity scene."><span class="inspect-label">Explore in 3D <span aria-hidden="true">↗</span></span></a>
+          <div class="scene-caption"><h3>Bathroom vanity</h3><span>Personal-care essentials</span></div>
+        </article>
+        <article class="scene-card" id="scene-dressing">
+          <a class="scene-media scene-browse" data-scene="dressing" href="assets/scenes/dressing-detail.webp" aria-label="Inspect dressing table scene"><img src="assets/scenes/dressing.webp" width="960" height="600" loading="lazy" alt="Generated dressing table scene."><span class="inspect-label">Explore in 3D <span aria-hidden="true">↗</span></span></a>
+          <div class="scene-caption"><h3>Dressing table</h3><span>Cosmetics & accessories</span></div>
+        </article>
+        <article class="scene-card" id="scene-office">
+          <a class="scene-media scene-browse" data-scene="office" href="assets/scenes/office-detail.webp" aria-label="Inspect office desk scene"><img src="assets/scenes/office.webp" width="960" height="600" loading="lazy" alt="Generated office desk scene."><span class="inspect-label">Explore in 3D <span aria-hidden="true">↗</span></span></a>
+          <div class="scene-caption"><h3>Office desk</h3><span>Devices & desk essentials</span></div>
+        </article>
+        <article class="scene-card" id="scene-gaming">
+          <a class="scene-media scene-browse" data-scene="gaming" href="assets/scenes/gaming-detail.webp" aria-label="Inspect gaming table scene"><img src="assets/scenes/gaming.webp" width="960" height="600" loading="lazy" alt="Generated gaming table scene."><span class="inspect-label">Explore in 3D <span aria-hidden="true">↗</span></span></a>
+          <div class="scene-caption"><h3>Gaming table</h3><span>Games & shared play</span></div>
+        </article>
+        <article class="scene-card" id="scene-laboratory">
+          <a class="scene-media scene-browse" data-scene="laboratory" href="assets/scenes/laboratory-detail.webp" aria-label="Inspect laboratory bench scene"><img src="assets/scenes/laboratory.webp" width="960" height="600" loading="lazy" alt="Generated laboratory bench scene."><span class="inspect-label">Explore in 3D <span aria-hidden="true">↗</span></span></a>
+          <div class="scene-caption"><h3>Laboratory bench</h3><span>Instruments & glassware</span></div>
+        </article>
+        <article class="scene-card" id="scene-workbench">
+          <a class="scene-media scene-browse" data-scene="workbench" href="assets/scenes/workbench-detail.webp" aria-label="Inspect workbench scene"><img src="assets/scenes/workbench.webp" width="960" height="600" loading="lazy" alt="Generated workbench scene."><span class="inspect-label">Explore in 3D <span aria-hidden="true">↗</span></span></a>
+          <div class="scene-caption"><h3>Workbench</h3><span>Tools & components</span></div>
+        </article>
+        <article class="scene-card" id="scene-coffee">
+          <a class="scene-media scene-browse" data-scene="coffee" href="assets/scenes/coffee-detail.webp" aria-label="Inspect coffee table scene"><img src="assets/scenes/coffee.webp" width="960" height="600" loading="lazy" alt="Generated coffee table scene."><span class="inspect-label">Explore in 3D <span aria-hidden="true">↗</span></span></a>
+          <div class="scene-caption"><h3>Coffee table</h3><span>Living-room decor & essentials</span></div>
+        </article>
+      </div>
+      <div class="section-footnote"><span class="section-note">9 scenes · Interactive 3D</span></div>
+    </section>
+
+    <section id="interaction" class="section" aria-labelledby="interaction-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / Interaction</p><h2 id="interaction-title">Scenes that support action.</h2></div><p>Seven manipulation tasks,<br> seen through successful and failed runs.</p></div>
+      <div class="task-tabs" role="group" aria-label="Choose a manipulation task">
+        <button type="button" data-task="pick" aria-pressed="true">Pick</button>
+        <button type="button" data-task="place-into" aria-pressed="false">Place into</button>
+        <button type="button" data-task="place-onto" aria-pressed="false">Place onto</button>
+        <button type="button" data-task="rotate" aria-pressed="false">Rotate</button>
+        <button type="button" data-task="slide" aria-pressed="false">Slide</button>
+        <button type="button" data-task="open" aria-pressed="false">Open</button>
+        <button type="button" data-task="press" aria-pressed="false">Press</button>
+      </div>
+      <div class="comparison-grid">
+        <article class="comparison-card"><div class="comparison-heading"><h3>TACER</h3><span id="task-ours-outcome" class="outcome success">Successful run</span></div><div class="task-media" id="task-ours"><img src="assets/interactions/pick-ours.webp" width="960" height="540" loading="lazy" alt="TACER pick task in robot simulation."></div></article>
+        <article class="comparison-card"><div class="comparison-heading"><h3>Other method</h3><span id="task-other-outcome" class="outcome">Failed run</span></div><div class="task-media" id="task-other"><img src="assets/interactions/pick-other.webp" width="960" height="540" loading="lazy" alt="Other method pick task in robot simulation."></div></article>
+      </div>
+      <div class="comparison-controls"><p id="task-description">Pick · Grasp and lift the target object.</p><button id="replay-pair" type="button" class="button subtle" hidden>Play both clips <span aria-hidden="true">↻</span></button></div>
+      <noscript><p class="scope-note">Enable JavaScript to switch tasks and play the manipulation videos.</p></noscript>
+    </section>
+
+    <section id="real-robot" class="section" aria-labelledby="real-robot-title">
+      <div class="section-heading"><div><p class="eyebrow">Real robot evaluation</p><h2 id="real-robot-title">From simulation to the robot.</h2></div><p>π<sub>0.5</sub> on a Franka FR3.<br> Two tasks, from simulated demo to rollout.</p></div>
+      <div class="robot-twins">
+        <h3 class="result-heading">From workspace photo to TACER digital twin</h3>
+        <p class="section-intro">TACER builds one simulation twin per task directly from a real workspace photograph using the calibrated fixed camera and no manual alignment.</p>
+        <div class="twin-grid">
+          <article class="twin-pair">
+            <div class="twin-pair-head"><h4>Banana pick</h4><span>Calibrated fixed-camera alignment</span></div>
+            <div class="twin-pair-images">
+              <figure><img src="assets/real-robot/banana-twin-photo.webp" width="495" height="371" loading="lazy" alt="Photograph of the real banana pick workspace."><figcaption>Real workspace photo</figcaption></figure>
+              <figure><img src="assets/real-robot/banana-twin-sim.webp" width="640" height="480" loading="lazy" alt="TACER-generated digital twin for banana pick."><figcaption>TACER simulation twin</figcaption></figure>
+            </div>
+          </article>
+          <article class="twin-pair">
+            <div class="twin-pair-head"><h4>Apple-to-plate</h4><span>Calibrated fixed-camera alignment</span></div>
+            <div class="twin-pair-images">
+              <figure><img src="assets/real-robot/apple-twin-photo.webp" width="660" height="495" loading="lazy" alt="Photograph of the real apple-to-plate workspace."><figcaption>Real workspace photo</figcaption></figure>
+              <figure><img src="assets/real-robot/apple-twin-sim.webp" width="640" height="480" loading="lazy" alt="TACER-generated digital twin for apple-to-plate."><figcaption>TACER simulation twin</figcaption></figure>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="robot-task">
+        <div class="robot-task-heading"><h3 class="result-heading">Banana pick</h3><p>Lift the whole banana clear of the plate and hold it for at least 0.5 s.</p></div>
+        <div class="comparison-grid">
+          <article class="comparison-card">
+            <div class="comparison-heading"><h4>TACER simulation</h4><span class="robot-context">Demonstration</span></div>
+            <div class="task-media robot-media"><video aria-label="Banana pick in TACER simulation" controls playsinline preload="none" poster="assets/real-robot/sim-banana.webp" src="assets/videos/real-robot/sim-banana.mp4" width="640" height="480"></video></div>
+          </article>
+          <article class="comparison-card">
+            <div class="comparison-heading"><h4>Franka FR3</h4><span class="robot-context">Policy rollout</span></div>
+            <div class="task-media robot-media"><video aria-label="Banana pick on the Franka FR3" controls playsinline preload="none" poster="assets/real-robot/real-banana.webp" src="assets/videos/real-robot/real-banana.mp4" width="640" height="480"></video></div>
+          </article>
+        </div>
+      </div>
+      <div class="robot-task">
+        <div class="robot-task-heading"><h3 class="result-heading">Apple-to-plate</h3><p>Release the apple and retreat, leaving it resting stably in the plate.</p></div>
+        <div class="comparison-grid">
+          <article class="comparison-card">
+            <div class="comparison-heading"><h4>TACER simulation</h4><span class="robot-context">Demonstration</span></div>
+            <div class="task-media robot-media"><video aria-label="Apple-to-plate in TACER simulation" controls playsinline preload="none" poster="assets/real-robot/sim-apple.webp" src="assets/videos/real-robot/sim-apple.mp4" width="640" height="480"></video></div>
+          </article>
+          <article class="comparison-card">
+            <div class="comparison-heading"><h4>Franka FR3</h4><span class="robot-context">Policy rollout</span></div>
+            <div class="task-media robot-media"><video aria-label="Apple-to-plate on the Franka FR3" controls playsinline preload="none" poster="assets/real-robot/real-apple.webp" src="assets/videos/real-robot/real-apple.mp4" width="640" height="480"></video></div>
+          </article>
+        </div>
+      </div>
+      <div class="robot-results">
+        <h3 class="result-heading">Do simulation demonstrations help on the real robot?</h3>
+        <p class="section-intro">Training on real and simulated data reached <strong>10/10</strong> on banana pick and <strong>9/10</strong> on apple-to-plate, up from <strong>6/10</strong> and <strong>4/10</strong> with real data alone.</p>
+        <div class="result-table">
+          <table>
+            <caption>Successful rollouts on the Franka FR3</caption>
+            <thead><tr><th scope="col">Training data</th><th scope="col">Banana pick</th><th scope="col">Apple-to-plate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">None (π<sub>0.5</sub> base)</th><td>0/10</td><td>0/10</td></tr>
+              <tr><th scope="row">Real only</th><td>6/10</td><td>4/10</td></tr>
+              <tr><th scope="row">TACER simulation only</th><td>5/10</td><td>4/10</td></tr>
+              <tr class="ours"><th scope="row">Real + TACER simulation</th><td><strong>10/10</strong></td><td><strong>9/10</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Each training condition had one attempt on each of the same 10 layouts per task. Layouts varied by up to 2.5 cm in position and 30° in yaw. Success was judged from the fixed and wrist cameras.</p>
+      </div>
+      <div class="robot-collection" id="demonstration-collection">
+        <h3 class="result-heading">How we collected the demonstrations</h3>
+        <div class="robot-collection-grid">
+          <article class="comparison-card robot-teleop">
+            <div class="comparison-heading"><h4>GELLO teleoperation</h4><span class="robot-context">Franka FR3</span></div>
+            <div class="task-media robot-media"><video aria-label="GELLO teleoperation on the Franka FR3" controls playsinline preload="none" poster="assets/real-robot/gello-teleoperation.webp" src="assets/videos/real-robot/gello-teleoperation.mp4" width="612" height="1088"></video></div>
+          </article>
+          <div class="robot-collection-table">
+            <div class="result-table">
+              <table>
+                <caption>Demonstrations · train / held out</caption>
+                <thead><tr><th scope="col">Source</th><th scope="col">Banana pick</th><th scope="col">Apple-to-plate</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Real teleoperation</th><td>24 / 6</td><td>43 / 7</td></tr>
+                  <tr><th scope="row">TACER simulation</th><td>105 / 20</td><td>105 / 20</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">Train and held-out splits are made by whole trajectory.</p>
+          </div>
+          <div class="benchmark-intro robot-collection-copy">
+            <p><strong>Real demonstrations.</strong> The GELLO leader sends seven joint targets over ROS 2 Humble, with a separate gripper handle. We record both RGB views, robot state and operator commands together at 25 Hz.</p>
+            <p><strong>Simulation demonstrations.</strong> TACER builds one twin per task with the real camera calibration and no manual alignment. M2T2, cuRobo and Isaac Sim produce 125 trajectories per twin at 30 Hz, varying object position by up to ±1 cm and target yaw by ±10°.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scale" class="section scale-section" aria-labelledby="scale-title">
+      <div class="section-heading"><div><p class="eyebrow">03 / At scale</p><h2 id="scale-title">From a scene to a collection.</h2></div><p>Shared structure.<br> Many environments and arrangements.</p></div>
+      <div id="scale-media" class="scale-media" hidden></div>
+      <div class="scale-stats"><div><strong data-corpus="scenes">11,399</strong><span>generated scenes</span></div><div><strong data-corpus="environments">9</strong><span>environments</span></div><div><strong data-corpus="interactive_objects">50,114</strong><span>interactive-object instances</span></div></div>
+      <div class="scale-quality-header"><h3>Verified collection quality</h3><span>Final TACER-11K release status across all 9 environments</span></div>
+      <div class="scale-quality-grid" aria-label="TACER-11K verified dataset quality">
+        <article class="scale-quality-card"><strong>99.4%</strong><span>11,328 / 11,399 scenes pass full geometry &amp; continuous-support verification (99.96% interaction-clean).</span></article>
+        <article class="scale-quality-card"><strong>0</strong><span>below-table penetrations, out-of-bounds placements, or interactive 2&nbsp;mm support/clearance flags.</span></article>
+        <article class="scale-quality-card"><strong>834</strong><span>self-contained convex-hull physics URDF overlays across curated tabletop interactive assets.</span></article>
+        <article class="scale-quality-card"><strong>91.3%</strong><span>442 / 484 object-level PyDrake 2&nbsp;s gravity-settling stability (100% on curated interactive assets).</span></article>
+      </div>
+      <figure class="paper-figure"><a class="paper-figure-link" href="assets/paper/dataset-statistics.webp" data-title="Inside TACER-11K" aria-label="Enlarge Inside TACER-11K"><img src="assets/paper/dataset-statistics.webp" width="3200" height="1100" loading="lazy" alt="Dataset composition and asset statistics from the paper, across the generated scene collection."><span class="figure-expand">View figure <span aria-hidden="true">↗</span></span></a><figcaption><strong>Inside TACER-11K</strong><span>Dataset composition and asset statistics from the paper, across the generated scene collection.</span></figcaption></figure>
+    </section>
+
+    <section id="benchmark" class="section benchmark" aria-labelledby="benchmark-title">
+      <div class="section-heading"><div><p class="eyebrow">Evaluation protocol</p><h2 id="benchmark-title">Check the scene. Then try the task.</h2></div></div>
+      <div class="benchmark-intro"><p>TabletopAudit evaluates input fidelity, 3D quality, simulation validity, and embodied execution. Text and Image tracks share the same <strong>500 cases</strong> across <strong>9 domains</strong>.</p><p><strong>Embodied-100</strong> contains 60 rigid-object tasks and 40 articulated-object tasks. Evaluation distinguishes pass, fail, unknown, and inapplicable outcomes.</p></div>
+      <div class="audit-levels"><article><span>L1</span><h3>Input fidelity</h3><p>Objects, relations, placement, and attributes.</p></article><article><span>L2</span><h3>3D quality</h3><p>Collision, support, clearance, and appearance.</p></article><article><span>L3</span><h3>Simulation</h3><p>Loading, physics advancement, and stability.</p></article><article><span>L4</span><h3>Task execution</h3><p>Contact, planning, motion, and task completion.</p></article></div>
+      <figure class="paper-figure"><a class="paper-figure-link" href="assets/paper/benchmark-overview.webp" data-title="TabletopAudit benchmark" aria-label="Enlarge TabletopAudit benchmark"><img src="assets/paper/benchmark-overview.webp" width="3200" height="1786" loading="lazy" alt="Shared Text and Image cases cover nine domains. Four audit levels connect input fidelity and 3D quality to simulation validity and embodied task execution."><span class="figure-expand">View figure <span aria-hidden="true">↗</span></span></a><figcaption><strong>TabletopAudit benchmark</strong><span>Shared Text and Image cases cover nine domains. Four audit levels connect input fidelity and 3D quality to simulation validity and embodied task execution.</span></figcaption></figure>
+    </section>
+
+    <!-- BEGIN PAPER RESULTS -->
+    <section id="results" class="results" aria-labelledby="results-title">
+      <div class="section-heading"><div><p class="eyebrow">04 / Paper results</p><h2 id="results-title">From stable scenes to successful tasks.</h2></div></div>
+      <div class="result-highlights">
+        <article><p>RigidManip-60 · TASK</p><strong>71.67%</strong><span>TACER task success, compared with 20.00% for TabletopGen.</span><b>+51.67 percentage points</b></article>
+        <article><p>Articulation-40 · TASK</p><strong>60.00%</strong><span>TACER task success, compared with 5.00% for TabletopGen + Articraft.</span><b>+55.00 percentage points</b></article>
+      </div>
+      <h3 class="result-heading">Simulation validity and robot execution</h3>
+      <p class="table-note">Cumulative pass rates (%): each gate requires all preceding gates to pass. Higher is better. Bold marks the best reported value.</p>
+<div class="result-table" role="region" tabindex="0" aria-label="RigidManip-60 · 60 task cases"><table>
+<caption>RigidManip-60 · 60 task cases</caption><thead><tr><th scope="col">Method</th>
+<th scope="col">LOAD ↑</th>
+<th scope="col">PHYS ↑</th>
+<th scope="col">STAB ↑</th>
+<th scope="col">GRASP ↑</th>
+<th scope="col">REACH ↑</th>
+<th scope="col">PLAN ↑</th>
+<th scope="col">PICK ↑</th>
+<th scope="col">TASK ↑</th>
+</tr></thead><tbody>
+<tr class="baseline"><th scope="row">TabletopGen</th>
+<td>81.67</td>
+<td>63.33</td>
+<td>56.67</td>
+<td>46.67</td>
+<td>40.00</td>
+<td>33.33</td>
+<td>23.33</td>
+<td>20.00</td>
+</tr>
+<tr class="ours"><th scope="row">TACER</th>
+<td><strong>100.00</strong></td>
+<td><strong>96.67</strong></td>
+<td><strong>93.33</strong></td>
+<td><strong>90.00</strong></td>
+<td><strong>86.67</strong></td>
+<td><strong>85.00</strong></td>
+<td><strong>78.33</strong></td>
+<td><strong>71.67</strong></td>
+</tr>
+</tbody></table></div><p class="table-note">LOAD: loading; PHYS: physics advancement; STAB: target settling; GRASP: grasp generation; REACH: reachability; PLAN: motion planning; PICK: physical pick; TASK: task completion.</p><div class="result-table" role="region" tabindex="0" aria-label="Articulation-40 · 40 task cases"><table>
+<caption>Articulation-40 · 40 task cases</caption><thead><tr><th scope="col">Method</th>
+<th scope="col">LOAD ↑</th>
+<th scope="col">PHYS ↑</th>
+<th scope="col">STAB ↑</th>
+<th scope="col">POSE ↑</th>
+<th scope="col">REACH ↑</th>
+<th scope="col">PLAN ↑</th>
+<th scope="col">MOVE ↑</th>
+<th scope="col">TASK ↑</th>
+</tr></thead><tbody>
+<tr class="baseline"><th scope="row">TabletopGen + Articraft</th>
+<td>87.50</td>
+<td>67.50</td>
+<td>32.50</td>
+<td>25.00</td>
+<td>20.00</td>
+<td>10.00</td>
+<td>5.00</td>
+<td>5.00</td>
+</tr>
+<tr class="ours"><th scope="row">TACER</th>
+<td><strong>100.00</strong></td>
+<td><strong>95.00</strong></td>
+<td><strong>85.00</strong></td>
+<td><strong>77.50</strong></td>
+<td><strong>72.50</strong></td>
+<td><strong>70.00</strong></td>
+<td><strong>62.50</strong></td>
+<td><strong>60.00</strong></td>
+</tr>
+</tbody></table></div><p class="table-note">POSE: contact/action pose generation; MOVE: executed joint motion. The articulated baseline augments TabletopGen with Articraft. Articulated TASK measures goal attainment during execution with contact and base-drift checks; sustained or terminal goal holding is not required.</p><details class="construction-results"><summary>Text and Image tracks · construction quality</summary><p class="table-note">Pass rates (%) for binary metrics. LPIPS is lower-is-better; DINOv2 and CLIP report feature cosine similarity, higher-is-better. Bold follows the manuscript.</p><div class="result-table" role="region" tabindex="0" aria-label="Text track · 500 cases"><table>
+<caption>Text track · 500 cases</caption><thead><tr><th scope="col">Method</th>
+<th scope="col">CNT ↑</th>
+<th scope="col">REL ↑</th>
+<th scope="col">PLC ↑</th>
+<th scope="col">ATR ↑</th>
+<th scope="col">COL ↑</th>
+<th scope="col">SUP ↑</th>
+<th scope="col">EDGE ↑</th>
+<th scope="col">CLR ↑</th>
+</tr></thead><tbody>
+<tr class="baseline"><th scope="row">Holodeck-table</th>
+<td>18.43</td>
+<td>7.20</td>
+<td>17.98</td>
+<td>19.76</td>
+<td>97.20</td>
+<td>94.87</td>
+<td><strong>98.71</strong></td>
+<td>58.40</td>
+</tr>
+<tr class="baseline"><th scope="row">MesaTask</th>
+<td>23.83</td>
+<td>9.80</td>
+<td>21.95</td>
+<td>22.86</td>
+<td>9.40</td>
+<td>83.99</td>
+<td>97.49</td>
+<td>10.00</td>
+</tr>
+<tr class="baseline"><th scope="row">TabletopGen</th>
+<td>67.80</td>
+<td>24.20</td>
+<td>26.14</td>
+<td>56.68</td>
+<td>67.60</td>
+<td><strong>99.05</strong></td>
+<td>96.54</td>
+<td>63.60</td>
+</tr>
+<tr class="ours"><th scope="row">TACER</th>
+<td><strong>99.86</strong></td>
+<td><strong>78.65</strong></td>
+<td><strong>95.82</strong></td>
+<td><strong>68.35</strong></td>
+<td><strong>99.40</strong></td>
+<td>98.65</td>
+<td>98.61</td>
+<td><strong>75.80</strong></td>
+</tr>
+</tbody></table></div><p class="table-note">CNT: count; REL: spatial relation; PLC: placement; ATR: visible attributes; COL: collision avoidance; SUP: static support; EDGE: workspace boundary; CLR: access clearance.</p><div class="result-table" role="region" tabindex="0" aria-label="Image track · 500 cases"><table>
+<caption>Image track · 500 cases</caption><thead><tr><th scope="col">Method</th>
+<th scope="col">CNT ↑</th>
+<th scope="col">REL ↑</th>
+<th scope="col">PLC ↑</th>
+<th scope="col">ATR ↑</th>
+<th scope="col">COL ↑</th>
+<th scope="col">SUP ↑</th>
+<th scope="col">LPIPS ↓</th>
+<th scope="col">DINOv2 ↑</th>
+<th scope="col">CLIP ↑</th>
+</tr></thead><tbody>
+<tr class="baseline"><th scope="row">MIDI</th>
+<td>49.29</td>
+<td>20.55</td>
+<td>12.05</td>
+<td>28.68</td>
+<td>44.80</td>
+<td>19.29</td>
+<td>0.4126</td>
+<td>0.6542</td>
+<td>0.8741</td>
+</tr>
+<tr class="baseline"><th scope="row">SAM3D</th>
+<td>98.95</td>
+<td>63.25</td>
+<td>53.25</td>
+<td>60.13</td>
+<td>81.20</td>
+<td>99.35</td>
+<td>0.3594</td>
+<td>0.6063</td>
+<td>0.7684</td>
+</tr>
+<tr class="baseline"><th scope="row">TabletopGen</th>
+<td>76.42</td>
+<td>31.60</td>
+<td>34.94</td>
+<td>61.83</td>
+<td>74.80</td>
+<td>99.23</td>
+<td>0.3896</td>
+<td>0.6463</td>
+<td>0.8982</td>
+</tr>
+<tr class="ours"><th scope="row">TACER</th>
+<td><strong>99.67</strong></td>
+<td><strong>82.36</strong></td>
+<td><strong>97.88</strong></td>
+<td><strong>84.62</strong></td>
+<td><strong>98.80</strong></td>
+<td><strong>99.55</strong></td>
+<td><strong>0.2589</strong></td>
+<td><strong>0.8466</strong></td>
+<td><strong>0.9199</strong></td>
+</tr>
+</tbody></table></div><p class="table-note">Pass rates retain applicable unknown outcomes in the denominator. Metrics aggregate over their own requirement, scene, or object units; appearance metrics average cases with valid fixed-front-view evidence.</p></details>
+      <details class="construction-results"><summary>Strict evaluation protocol · Embodied-100</summary><p class="table-note">Enables clutter collisions throughout execution, checks placement support and stability on every frame post-release, and requires 1.0&nbsp;s sustained goal attainment for articulated tasks. N/S: no articulated assets.</p><div class="result-table" role="region" tabindex="0" aria-label="Embodied-100 under original and strict protocols"><table>
+<caption>Task success on Embodied-100 · original vs strict protocol</caption><thead><tr><th scope="col">Method</th><th scope="col">RigidManip-60 · Original</th><th scope="col">RigidManip-60 · Strict</th><th scope="col">Articulation-40 · Original</th><th scope="col">Articulation-40 · Strict</th></tr></thead><tbody>
+<tr class="baseline"><th scope="row">TabletopGen (+ Articraft)</th><td>12/60 (20.0%)</td><td>9/60 (15.0%)</td><td>2/40 (5.0%)</td><td>1/40 (2.5%)</td></tr>
+<tr class="baseline"><th scope="row">GPT-6 Astra</th><td>18/60 (30.0%)</td><td>13/60 (21.7%)</td><td>N/S</td><td>N/S</td></tr>
+<tr class="ours"><th scope="row">TACER</th><td><strong>43/60 (71.7%)</strong></td><td><strong>38/60 (63.3%)</strong></td><td><strong>24/40 (60.0%)</strong></td><td><strong>19/40 (47.5%)</strong></td></tr>
+</tbody></table></div></details>
+      <details class="construction-results"><summary>Ablations &amp; verification-guided refinement</summary><p class="table-note">Pass rates (%) except IMG-DINO; bold marks best reported value.</p><div class="result-table" role="region" tabindex="0" aria-label="Component ablations"><table>
+<caption>Component ablations</caption><thead><tr><th scope="col">Method</th><th scope="col">CNT ↑</th><th scope="col">REL ↑</th><th scope="col">PLC ↑</th><th scope="col">ATR ↑</th><th scope="col">COL ↑</th><th scope="col">SUP ↑</th><th scope="col">IMG-DINO ↑</th><th scope="col">Rigid PHYS ↑</th><th scope="col">Rigid STAB ↑</th><th scope="col">Artic. STAB ↑</th><th scope="col">Rigid TASK ↑</th><th scope="col">Artic. TASK ↑</th></tr></thead><tbody>
+<tr class="ours"><th scope="row">Full TACER</th><td><strong>99.67</strong></td><td><strong>82.36</strong></td><td><strong>97.88</strong></td><td><strong>84.62</strong></td><td><strong>98.80</strong></td><td><strong>99.55</strong></td><td><strong>0.8466</strong></td><td><strong>96.67</strong></td><td><strong>93.33</strong></td><td><strong>85.00</strong></td><td><strong>71.67</strong></td><td><strong>60.00</strong></td></tr>
+<tr class="baseline"><th scope="row">w/o Hierarchical Program</th><td>99.61</td><td>68.23</td><td>86.13</td><td>84.51</td><td>92.40</td><td>88.63</td><td>0.8178</td><td><strong>96.67</strong></td><td>78.33</td><td>72.50</td><td>55.00</td><td>42.50</td></tr>
+<tr class="baseline"><th scope="row">w/o Heterogeneous Asset Routing</th><td>95.18</td><td>79.46</td><td>95.32</td><td>60.68</td><td>97.20</td><td>98.13</td><td>0.6132</td><td>93.33</td><td>85.00</td><td>55.00</td><td>63.33</td><td>10.00</td></tr>
+<tr class="baseline"><th scope="row">w/o Staged Verification</th><td>99.11</td><td>76.85</td><td>92.46</td><td>83.31</td><td>85.60</td><td>89.42</td><td>0.8304</td><td>86.67</td><td>68.33</td><td>55.00</td><td>30.00</td><td>15.00</td></tr>
+<tr class="baseline"><th scope="row">w/o Local Refinement</th><td>99.52</td><td>62.16</td><td>80.46</td><td>84.29</td><td>77.40</td><td>81.27</td><td>0.7748</td><td>80.00</td><td>51.67</td><td>37.50</td><td>23.33</td><td>7.50</td></tr>
+</tbody></table></div><div class="result-table" role="region" tabindex="0" aria-label="Refinement strategy comparison on 50-case subset"><table>
+<caption>Task completion on the 50-case refinement subset (20 rigid / 30 articulated)</caption><thead><tr><th scope="col">Strategy</th><th scope="col">Rigid (20 tasks)</th><th scope="col">Articulated (30 tasks)</th></tr></thead><tbody>
+<tr class="baseline"><th scope="row">No local refinement</th><td>5/20</td><td>2/30</td></tr>
+<tr class="baseline"><th scope="row">Retry-only</th><td>7/20</td><td>6/30</td></tr>
+<tr class="baseline"><th scope="row">Asset-only</th><td>10/20</td><td>12/30</td></tr>
+<tr class="baseline"><th scope="row">Layout-only</th><td>11/20</td><td>8/30</td></tr>
+<tr class="ours"><th scope="row">Full TACER</th><td><strong>14/20</strong></td><td><strong>18/30</strong></td></tr>
+</tbody></table></div></details>
+      <details class="construction-results"><summary>Additional baselines &amp; generation cost</summary><p class="table-note">50-case subset drawn from Embodied-100 (20 rigid / 30 articulated) comparing SceneSmith-Table and GPT-6 Astra alongside full 500-case Image-track cost accounting.</p><div class="result-table" role="region" tabindex="0" aria-label="Text-track 50-case additional baselines"><table>
+<caption>Text track · 50-case subset (pass rate, % and model cost per case)</caption><thead><tr><th scope="col">Method</th><th scope="col">CNT ↑</th><th scope="col">REL ↑</th><th scope="col">PLC ↑</th><th scope="col">ATR ↑</th><th scope="col">COL ↑</th><th scope="col">SUP ↑</th><th scope="col">EDGE ↑</th><th scope="col">CLR ↑</th><th scope="col">Cost (USD) ↓</th></tr></thead><tbody>
+<tr class="baseline"><th scope="row">TabletopGen</th><td>67.08</td><td>24.00</td><td>25.00</td><td>56.65</td><td>68.00</td><td>98.57</td><td>96.72</td><td>62.00</td><td><strong>0.67</strong></td></tr>
+<tr class="baseline"><th scope="row">SceneSmith</th><td>67.08</td><td>74.50</td><td>47.50</td><td>62.43</td><td>78.00</td><td>81.50</td><td>98.69</td><td>36.00</td><td>3.41</td></tr>
+<tr class="baseline"><th scope="row">GPT-6 Astra</th><td>93.46</td><td><strong>84.50</strong></td><td>92.92</td><td>67.05</td><td>98.00</td><td><strong>99.22</strong></td><td><strong>100.00</strong></td><td>76.00</td><td>3.22</td></tr>
+<tr class="ours"><th scope="row">TACER</th><td><strong>99.59</strong></td><td>81.50</td><td><strong>96.46</strong></td><td><strong>67.63</strong></td><td><strong>100.00</strong></td><td>98.64</td><td><strong>100.00</strong></td><td><strong>78.00</strong></td><td>1.29</td></tr>
+</tbody></table></div><div class="result-table" role="region" tabindex="0" aria-label="Image-track 50-case additional baselines"><table>
+<caption>Image track · 50-case subset (pass rate, % and appearance similarity)</caption><thead><tr><th scope="col">Method</th><th scope="col">CNT ↑</th><th scope="col">REL ↑</th><th scope="col">PLC ↑</th><th scope="col">ATR ↑</th><th scope="col">COL ↑</th><th scope="col">SUP ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DINO ↑</th><th scope="col">CLIP ↑</th></tr></thead><tbody>
+<tr class="baseline"><th scope="row">GPT-6 Astra</th><td>68.71</td><td>50.79</td><td>49.89</td><td>72.19</td><td>88.00</td><td>96.12</td><td>0.2872</td><td><strong>0.8556</strong></td><td>0.9044</td></tr>
+<tr class="ours"><th scope="row">TACER</th><td><strong>99.59</strong></td><td><strong>85.34</strong></td><td><strong>97.83</strong></td><td><strong>84.49</strong></td><td><strong>98.00</strong></td><td><strong>99.40</strong></td><td><strong>0.2503</strong></td><td>0.8474</td><td><strong>0.9269</strong></td></tr>
+</tbody></table></div><div class="result-table" role="region" tabindex="0" aria-label="Verification pass rate and generation cost on 500 Image-track inputs"><table>
+<caption>Verification pass rate &amp; generation cost · 500 Image-track inputs</caption><thead><tr><th scope="col">Metric</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">All checks passed before refinement</th><td>184/500 (36.8%)</td></tr>
+<tr class="ours"><th scope="row">All checks passed after refinement</th><td><strong>360/500 (72.0%)</strong></td></tr>
+<tr><th scope="row">Mean refinement rounds per input</th><td>3.2</td></tr>
+<tr><th scope="row">Mean end-to-end time (passing scenes / all inputs)</th><td>21.37 / 25.21 min</td></tr>
+<tr><th scope="row">Mean asset-generation time (passing scenes)</th><td>9.38 min</td></tr>
+<tr><th scope="row">Drake placement checks per passing scene (calls / time)</th><td>71 / 17.58 s</td></tr>
+<tr><th scope="row">Drake single-asset stable-pose checks per passing scene (calls / time)</th><td>10 / 14.28 s</td></tr>
+<tr><th scope="row">Input / output tokens per input</th><td>283.3K / 38.4K</td></tr>
+<tr><th scope="row">Model cost (per input / per passing scene)</th><td>USD 1.36 / 1.89</td></tr>
+</tbody></table></div></details>
+    </section>
+    <!-- END PAPER RESULTS -->
+
+    <section id="qualitative" class="section" aria-labelledby="qualitative-title">
+      <div class="section-heading"><div><p class="eyebrow">Qualitative results</p><h2 id="qualitative-title">Compare the scenes. Inspect the details.</h2></div><p>Examples from the paper.<br> Open any figure to read the comparisons.</p></div>
+      <figure class="paper-figure"><a class="paper-figure-link" href="assets/paper/image-comparison.webp" data-title="Image-conditioned scene generation" aria-label="Enlarge Image-conditioned scene generation"><img src="assets/paper/image-comparison.webp" width="3200" height="1236" loading="lazy" alt="Qualitative comparisons from the Image track, shown with the input references and method labels used in the paper."><span class="figure-expand">View figure <span aria-hidden="true">↗</span></span></a><figcaption><strong>Image-conditioned scene generation</strong><span>Qualitative comparisons from the Image track, shown with the input references and method labels used in the paper.</span></figcaption></figure>
+      <figure class="paper-figure"><a class="paper-figure-link" href="assets/paper/text-comparison.webp" data-title="Text-conditioned scene generation" aria-label="Enlarge Text-conditioned scene generation"><img src="assets/paper/text-comparison.webp" width="3200" height="851" loading="lazy" alt="Qualitative comparisons from the Text track, showing scene construction from the same text specifications."><span class="figure-expand">View figure <span aria-hidden="true">↗</span></span></a><figcaption><strong>Text-conditioned scene generation</strong><span>Qualitative comparisons from the Text track, showing scene construction from the same text specifications.</span></figcaption></figure>
+      <figure class="paper-figure"><a class="paper-figure-link" href="assets/paper/multi-support.webp" data-title="Scenes with multiple support surfaces" aria-label="Enlarge Scenes with multiple support surfaces"><img src="assets/paper/multi-support.webp" width="3200" height="859" loading="lazy" alt="Generated bookshelf, office, workbench, and laboratory arrangements demonstrate the extension to multiple support surfaces."><span class="figure-expand">View figure <span aria-hidden="true">↗</span></span></a><figcaption><strong>Scenes with multiple support surfaces</strong><span>Generated bookshelf, office, workbench, and laboratory arrangements demonstrate the extension to multiple support surfaces.</span></figcaption></figure>
+    </section>
+
+
+
+  </main>
+  <footer><a class="wordmark" href="#top">TACER<span aria-hidden="true">.</span></a><p>Scene and robot demonstrations accompanying the TACER preprint</p><a href="#top">Back to top ↑</a></footer>
+  <dialog id="scene-dialog" aria-labelledby="scene-dialog-title">
+    <div class="scene-dialog-heading"><div><p class="eyebrow" id="scene-dialog-count">01 / 09 · Front view</p><h2 id="scene-dialog-title">Scene</h2><p id="scene-dialog-description"></p></div><button id="scene-dialog-close" class="button subtle" type="button">Close <span aria-hidden="true">×</span></button></div>
+    <div class="scene-inspector-toolbar"><div class="scene-navigation"><button type="button" id="scene-prev" aria-label="Previous scene">←</button><button type="button" id="scene-next" aria-label="Next scene">→</button></div><div class="scene-view-modes" role="group" aria-label="Scene display"><button type="button" id="scene-mode-3d" aria-pressed="true">3D scene</button><button type="button" id="scene-mode-render" aria-pressed="false">Reference render</button></div><div class="scene-view-presets" role="group" aria-label="Camera viewpoint"><button type="button" id="scene-view-iso" data-view-preset="iso" aria-pressed="true">3/4</button><button type="button" id="scene-view-top" data-view-preset="top" aria-pressed="false">Top</button><button type="button" id="scene-view-front" data-view-preset="front" aria-pressed="false">Front</button></div><div class="scene-zoom"><button type="button" id="scene-zoom-out" aria-label="Zoom out">−</button><button type="button" id="scene-zoom-in" aria-label="Zoom in">+</button><button type="button" id="scene-fit">Reset view</button></div></div>
+    <div id="scene-dialog-media" class="scene-image-viewport"><div id="scene-canvas-wrap" hidden></div><img id="scene-detail-image" alt=""><div id="scene-model-status" role="status" hidden><span id="scene-model-message">Loading 3D scene…</span><div id="scene-model-progress" hidden><span id="scene-model-progress-fill"></span></div><button type="button" id="scene-model-retry" class="button subtle" hidden>Try again</button></div></div>
+    <div class="scene-inspector-footer"><p class="scope-note" id="scene-interaction-hint">Drag to rotate · Scroll or pinch to zoom · Right-drag to pan</p><a id="scene-original" href="assets/scenes/kitchen-detail.webp" target="_blank" rel="noopener">Open reference image ↗</a></div>
+  </dialog>
+  <dialog id="paper-dialog" aria-labelledby="paper-dialog-title">
+    <div class="paper-dialog-heading"><h2 id="paper-dialog-title">Paper figure</h2><button id="paper-dialog-close" class="button subtle" type="button">Close ×</button></div>
+    <div class="paper-toolbar"><div><button id="paper-zoom-out" type="button" aria-label="Zoom out figure">−</button><button id="paper-zoom-in" type="button" aria-label="Zoom in figure">+</button><button id="paper-fit" type="button">Fit</button></div><a id="paper-original" href="assets/paper/method-pipeline.webp" target="_blank" rel="noopener">Open full image ↗</a></div>
+    <div id="paper-viewport" tabindex="0" aria-label="Figure viewport. Scroll to inspect the enlarged image."><img id="paper-image" alt=""></div>
+    <p class="scope-note">Zoom in for labels and details. Scroll to explore the enlarged figure.</p>
+  </dialog>
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</body>
+</html>
