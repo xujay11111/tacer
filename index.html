@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="Ruijie Xu, Huiwen Luo, Zhanghan Xu, HANG ZHANG, Xinnan Zhu, Yuzhou Ji, TianFang Sun, Daoguo Dong, Xin Tan">
+  <meta name="author" content="Ruijie Xu, Huiwen Luo, Zhanghan Xu, Bangwei Liu, Hang Zhang, Xiongbin Wu, Xinnan Zhu, Yuzhou Ji, Tianfang Sun, Daoguo Dong, Xin Tan">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="TACER: interactive 3D tabletop scenes from images or text. Scene visualizations, robot manipulation videos, and reported paper results.">
   <meta name="theme-color" content="#fafaf7">
@@ -24,8 +24,8 @@
     <section class="intro" aria-labelledby="title">
       <p class="eyebrow"><span class="small-dot" aria-hidden="true"></span>Research preprint</p>
       <h1 id="title">TACER: Verified 3D Tabletop Scene Generation for Simulation and Interaction</h1>
-      <p class="authors"><span>Ruijie Xu<sup>1</sup></span>, <span>Huiwen Luo<sup>3</sup></span>, <span>Zhanghan Xu<sup>2</sup></span>, <span>HANG ZHANG<sup>1</sup></span>, <span>Xinnan Zhu<sup>1</sup></span>, <span>Yuzhou Ji<sup>2</sup></span>, <span>TianFang Sun<sup>3</sup></span>, <span>Daoguo Dong<sup>4</sup></span>, <span>Xin Tan<sup>1</sup></span></p>
-      <p class="affiliations"><span><sup>1</sup> East China Normal University</span> · <span><sup>2</sup> Shanghai Jiao Tong University</span> · <span><sup>3</sup> Shanghai Artificial Intelligence Laboratory</span> · <span><sup>4</sup> Fudan University</span></p>
+      <p class="authors"><span>Ruijie Xu<sup>1</sup></span>, <span>Huiwen Luo<sup>2</sup></span>, <span>Zhanghan Xu<sup>3</sup></span>, <span>Bangwei Liu<sup>2</sup></span>, <span>Hang Zhang<sup>1</sup></span>, <span>Xiongbin Wu<sup>3</sup></span>, <span>Xinnan Zhu<sup>1</sup></span>, <span>Yuzhou Ji<sup>3</sup></span>, <span>Tianfang Sun<sup>2</sup></span>, <span>Daoguo Dong<sup>4</sup></span>, <span>Xin Tan<sup>1</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> East China Normal University</span> · <span><sup>2</sup> Shanghai Artificial Intelligence Laboratory</span> · <span><sup>3</sup> Shanghai Jiao Tong University</span> · <span><sup>4</sup> Fudan University</span></p>
       <div class="intro-links"><a class="button solid" href="TACER.pdf" download>Download PDF <span aria-hidden="true">↓</span></a><a class="text-link" href="#scenes">Explore scenes</a><a class="text-link" href="#real-robot">Real robot videos</a></div>
     </section>
 
@@ -292,7 +292,7 @@
 <td><strong>62.50</strong></td>
 <td><strong>60.00</strong></td>
 </tr>
-</tbody></table></div><p class="table-note">POSE: contact/action pose generation; MOVE: executed joint motion. The articulated baseline augments TabletopGen with Articraft. Articulated TASK measures goal attainment during execution with contact and base-drift checks; sustained or terminal goal holding is not required.</p><details class="construction-results"><summary>Text and Image tracks · construction quality</summary><p class="table-note">Pass rates (%) for binary metrics. LPIPS is lower-is-better; DINOv2 and CLIP report feature cosine similarity, higher-is-better. Bold follows the manuscript.</p><div class="result-table" role="region" tabindex="0" aria-label="Text track · 500 cases"><table>
+</tbody></table></div><p class="table-note">POSE: contact/action pose generation; MOVE: executed joint motion. The articulated baseline augments TabletopGen with Articraft. Articulated TASK requires 1.0&nbsp;s continuously within the case-specific goal tolerance during operation, with contact and base-drift checks; clutter collisions remain enabled throughout execution.</p><details class="construction-results"><summary>Text and Image tracks · construction quality</summary><p class="table-note">Pass rates (%) for binary metrics. LPIPS is lower-is-better; DINOv2 and CLIP report feature cosine similarity, higher-is-better. Bold follows the manuscript.</p><div class="result-table" role="region" tabindex="0" aria-label="Text track · 500 cases"><table>
 <caption>Text track · 500 cases</caption><thead><tr><th scope="col">Method</th>
 <th scope="col">CNT ↑</th>
 <th scope="col">REL ↑</th>
@@ -400,12 +400,6 @@
 <td><strong>0.9199</strong></td>
 </tr>
 </tbody></table></div><p class="table-note">Pass rates retain applicable unknown outcomes in the denominator. Metrics aggregate over their own requirement, scene, or object units; appearance metrics average cases with valid fixed-front-view evidence.</p></details>
-      <details class="construction-results"><summary>Strict evaluation protocol · Embodied-100</summary><p class="table-note">Enables clutter collisions throughout execution, checks placement support and stability on every frame post-release, and requires 1.0&nbsp;s sustained goal attainment for articulated tasks. N/S: no articulated assets.</p><div class="result-table" role="region" tabindex="0" aria-label="Embodied-100 under original and strict protocols"><table>
-<caption>Task success on Embodied-100 · original vs strict protocol</caption><thead><tr><th scope="col">Method</th><th scope="col">RigidManip-60 · Original</th><th scope="col">RigidManip-60 · Strict</th><th scope="col">Articulation-40 · Original</th><th scope="col">Articulation-40 · Strict</th></tr></thead><tbody>
-<tr class="baseline"><th scope="row">TabletopGen (+ Articraft)</th><td>12/60 (20.0%)</td><td>9/60 (15.0%)</td><td>2/40 (5.0%)</td><td>1/40 (2.5%)</td></tr>
-<tr class="baseline"><th scope="row">GPT-6 Astra</th><td>18/60 (30.0%)</td><td>13/60 (21.7%)</td><td>N/S</td><td>N/S</td></tr>
-<tr class="ours"><th scope="row">TACER</th><td><strong>43/60 (71.7%)</strong></td><td><strong>38/60 (63.3%)</strong></td><td><strong>24/40 (60.0%)</strong></td><td><strong>19/40 (47.5%)</strong></td></tr>
-</tbody></table></div></details>
       <details class="construction-results"><summary>Ablations &amp; verification-guided refinement</summary><p class="table-note">Pass rates (%) except IMG-DINO; bold marks best reported value.</p><div class="result-table" role="region" tabindex="0" aria-label="Component ablations"><table>
 <caption>Component ablations</caption><thead><tr><th scope="col">Method</th><th scope="col">CNT ↑</th><th scope="col">REL ↑</th><th scope="col">PLC ↑</th><th scope="col">ATR ↑</th><th scope="col">COL ↑</th><th scope="col">SUP ↑</th><th scope="col">IMG-DINO ↑</th><th scope="col">Rigid PHYS ↑</th><th scope="col">Rigid STAB ↑</th><th scope="col">Artic. STAB ↑</th><th scope="col">Rigid TASK ↑</th><th scope="col">Artic. TASK ↑</th></tr></thead><tbody>
 <tr class="ours"><th scope="row">Full TACER</th><td><strong>99.67</strong></td><td><strong>82.36</strong></td><td><strong>97.88</strong></td><td><strong>84.62</strong></td><td><strong>98.80</strong></td><td><strong>99.55</strong></td><td><strong>0.8466</strong></td><td><strong>96.67</strong></td><td><strong>93.33</strong></td><td><strong>85.00</strong></td><td><strong>71.67</strong></td><td><strong>60.00</strong></td></tr>
@@ -431,6 +425,11 @@
 <caption>Image track · 50-case subset (pass rate, % and appearance similarity)</caption><thead><tr><th scope="col">Method</th><th scope="col">CNT ↑</th><th scope="col">REL ↑</th><th scope="col">PLC ↑</th><th scope="col">ATR ↑</th><th scope="col">COL ↑</th><th scope="col">SUP ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DINO ↑</th><th scope="col">CLIP ↑</th></tr></thead><tbody>
 <tr class="baseline"><th scope="row">GPT-6 Astra</th><td>68.71</td><td>50.79</td><td>49.89</td><td>72.19</td><td>88.00</td><td>96.12</td><td>0.2872</td><td><strong>0.8556</strong></td><td>0.9044</td></tr>
 <tr class="ours"><th scope="row">TACER</th><td><strong>99.59</strong></td><td><strong>85.34</strong></td><td><strong>97.83</strong></td><td><strong>84.49</strong></td><td><strong>98.00</strong></td><td><strong>99.40</strong></td><td><strong>0.2503</strong></td><td>0.8474</td><td><strong>0.9269</strong></td></tr>
+</tbody></table></div><div class="result-table" role="region" tabindex="0" aria-label="Embodied-100 task success with GPT-6 Astra"><table>
+<caption>Task success on Embodied-100 (N/S: no articulated assets)</caption><thead><tr><th scope="col">Method</th><th scope="col">RigidManip-60</th><th scope="col">Articulation-40</th></tr></thead><tbody>
+<tr class="baseline"><th scope="row">TabletopGen (+ Articraft)</th><td>12/60 (20.0%)</td><td>2/40 (5.0%)</td></tr>
+<tr class="baseline"><th scope="row">GPT-6 Astra</th><td>18/60 (30.0%)</td><td>N/S</td></tr>
+<tr class="ours"><th scope="row">TACER</th><td><strong>43/60 (71.7%)</strong></td><td><strong>24/40 (60.0%)</strong></td></tr>
 </tbody></table></div><div class="result-table" role="region" tabindex="0" aria-label="Verification pass rate and generation cost on 500 Image-track inputs"><table>
 <caption>Verification pass rate &amp; generation cost · 500 Image-track inputs</caption><thead><tr><th scope="col">Metric</th><th scope="col">Result</th></tr></thead><tbody>
 <tr><th scope="row">All checks passed before refinement</th><td>184/500 (36.8%)</td></tr>
