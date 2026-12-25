@@ -2,7 +2,8 @@
 .authors { margin-top: 1.35rem; font-size: 1.15rem; }
 .authors span, .affiliations span { display: inline-block; }
 .affiliations { margin-top: .4rem; font-size: .95rem; }
-.intro-links { flex-wrap: wrap; }
+.intro-links { flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.release-pill { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px; border: 1px solid #d4ddca; background: #f3f6ef; color: var(--accent-dark); font-size: 13px; font-weight: 500; letter-spacing: -.01em; }
 
 /* Balanced 3x3 scene collection grid for 9 tabletop environments */
 .scene-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 20px; }
